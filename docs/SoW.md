@@ -30,7 +30,7 @@ See the [README](https://github.com/sarahgreen-dev/OOP-Ex2-Teaching-Tool#1-the-p
 | D6 | Components, class and sequence diagrams | `docs/architecture.md` | 24/11/2026 |
 | D7 | Testing strategy | `docs/testing-strategy.md` | 24/11/2026 |
 | D8 | Demo app | Base44 link + screenshots | 25/11/2026 |
-| D9 | Live demo | In class, 10 minutes | 25/11/2026 |
+| D9 | Live demo | In class, 10 minutes | Date set by the course lecturer |
 | D10 | Summary | `docs/conclusions.md` | After the demo |
  
 ## 5. Schedule (proposed)

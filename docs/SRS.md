@@ -41,7 +41,7 @@ Data is stored in the platform's database. Login is by email (provided by the pl
 | FR-1.8 | The lecturer can take or upload a photo of the classroom; the system asks the LLM to count and shows the number in the photo versus the number checked in. Design only in this version, not built in the demo. | Should |
 | FR-1.9 | If the difference exceeds a threshold (for example, 2), the system shows a warning. Design only in this version, not built in the demo. | Should |
 | FR-1.10 | On first login the user chooses Student (listed first) or Lecturer. Choosing Lecturer requires the secret lecturer access code, which is verified on the server and never displayed. After 5 wrong attempts at first login, the user becomes a student. At any time a user can change role from the header: lecturer to student freely, student to lecturer with the code (no attempt limit). | Must |
-| FR-1.11 | A lecturer can have only one open lesson at a time. A lesson that stays open for more than 4 hours is closed automatically. | Should |
+| FR-1.11 | A lecturer can have only one open lesson at a time. A lesson that stays open for more than 4 hours is closed automatically. Design only in this version, not built in the demo. | Should |
 | FR-1.12 | The lecturer can export a single lesson as one Excel file: an attendance sheet with the legend, plus a poll results sheet and a comments sheet, each only if the lesson had polls or comments. Anonymous comments appear as "Anonymous". | Should |
 | FR-1.13 | As an alternative to scanning, a student can type the 6-character check-in code shown on the lecturer's screen. The same rules apply as for scanning (enrolled students only, no duplicates, code expires). The student's check-in screen explains both options. | Should |
  
@@ -64,7 +64,7 @@ Data is stored in the platform's database. Login is by email (provided by the pl
 | FR-3.3 | Each student can vote once per poll. | Must |
 | FR-3.4 | The lecturer sees live results as a bar chart, together with how many of the checked-in students have voted, and can close the poll. | Must |
 | FR-3.5 | (Optional) The LLM suggests a poll question based on a topic the lecturer types. | Could |
-| FR-3.6 | After a poll is closed, the system shows the lecturer the checked-in students who did not vote, and the lecturer can unmark their attendance. | Could |
+| FR-3.6 | After a poll is closed, the system shows the lecturer the checked-in students who did not vote, and the lecturer can unmark their attendance. Design only in this version, not built in the demo. | Could |
 | FR-3.7 | A lesson can have only one open poll at a time. Opening a new poll requires closing the current one. Closed polls remain visible as read-only results. | Should |
  
  
