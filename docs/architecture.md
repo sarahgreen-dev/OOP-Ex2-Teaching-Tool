@@ -302,8 +302,7 @@ sequenceDiagram
     end
     Lecturer->>PS: closePoll(pollId)
     PS->>DB: set status closed
-    PS-->>Lecturer: final results
-    Note over Lecturer,PS: Listing the students who did not vote (FR-3.6) is design only.
+    PS-->>Lecturer: final results and students who did not vote
 ```
 
 ## 5. Design decisions

@@ -72,7 +72,7 @@ This document describes the main ways people use ClassPulse. Each use case links
     1. The lecturer opens a new lesson in the course.
     2. The system shows a QR code on the screen, together with a short code.
     3. The code changes every 30 seconds. The lecturer projects the screen to the class.
-- **Alternative flow (design only, not built in the demo):** The lecturer opens a lesson while another is open. The system asks whether to end the open lesson and start a new one, or to go back to the open lesson (FR-1.11).
+- **Alternative flow:** The lecturer opens a lesson while another is open. The system asks whether to end the open lesson and start a new one, or to go back to the open lesson (FR-1.11).
 - **Postcondition:** The lesson is open for check-in.
 
 ### UC-4: Check in to a lesson
@@ -146,7 +146,7 @@ This document describes the main ways people use ClassPulse. Each use case links
 - **Alternative flows:**
     - The student tries to vote twice. The system refuses the second vote.
     - The lecturer asks the LLM to suggest a question for a topic. The lecturer can edit the suggestion (FR-3.5, design only, not built in the demo).
-    - After the poll closes, the system lists checked-in students who did not vote (FR-3.6, design only, not built in the demo).
+    - After the poll closes, the system lists checked-in students who did not vote, and the lecturer can mark them absent (FR-3.6).
     - The lecturer tries to start a new poll while one is open. The button is disabled and shows "Close the current poll first" (FR-3.7).
 - **Postcondition:** The poll result is stored.
 
@@ -174,4 +174,4 @@ This document describes the main ways people use ClassPulse. Each use case links
 ## 5. Notes
 
 - Every LLM result is a suggestion. The lecturer can edit it, and nothing changes automatically (NFR-7).
-- F4 and F5 are "Could" features, so the demo covers them minimally or as design only.
+- F4 and F5 are "Could" features,
