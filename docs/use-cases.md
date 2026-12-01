@@ -174,4 +174,4 @@ This document describes the main ways people use ClassPulse. Each use case links
 ## 5. Notes
 
 - Every LLM result is a suggestion. The lecturer can edit it, and nothing changes automatically (NFR-7).
-- F4 and F5 are "Could" features,
+- F4 and F5 are "Could" features, so the demo covers them minimally or as design only.
