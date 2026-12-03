@@ -15,7 +15,7 @@ This document defines what ClassPulse must do (functional requirements) and to w
 | Check-in code | A short code embedded in the QR that changes every 30 seconds |
 | Headcount | The number of people the LLM counts in a photo of the classroom |
 | LLM | Large language model (via the platform's built-in AI call) |
-| Lecturer access code | A secret code, given to the course staff separately, that a user enters to become a lecturer (FR-1.10) |
+| Lecturer access code | A secret code that a user enters to become a lecturer (FR-1.10). It is kept in a [restricted document](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing) shared only with the course staff |
 
 ### 1.3 Users (actors)
 There are two human users. The lecturer creates courses and lessons, starts attendance and polls, reads feedback, and uses the LLM tools. The student checks in, answers polls, writes feedback, submits homework, and reads reviews.
@@ -98,5 +98,5 @@ Data is stored in the platform's database. Login is by email (provided by the pl
 ## 6. Constraints
 - Built on Base44 (managed database, login, and LLM integration); no server of our own.
 - No external Zoom / Moodle API.
-- Security is at demo level. The lecturer access code is a shared secret, and after the first login there is no limit on wrong attempts, so a determined user could guess it. This is an accepted limitation for a classroom demo; production hardening is out of scope (see the SoW).
+- Security is at demo level. The lecturer access code is a shared secret, kept in a [restricted document](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing), and after the first login there is no limit on wrong attempts, so a determined user could guess it. This is an accepted limitation for a classroom demo; production hardening is out of scope (see the SoW).
 - Anonymous comments are anonymous in the display only: the author's name and email are still stored in the database and are not shown to the lecturer or other students. Full anonymity is out of scope for the demo.
