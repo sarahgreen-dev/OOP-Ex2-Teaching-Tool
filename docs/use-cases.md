@@ -48,7 +48,7 @@ This document describes the main ways people use ClassPulse. Each use case links
     1. The system asks the user to choose Student or Lecturer. Student is listed first.
     2. The user chooses Student. The system opens the student view.
 - **Alternative flow, lecturer:**
-    1. The user chooses Lecturer and the system asks for the lecturer access code.
+    1. The user chooses Lecturer and the system asks for the [lecturer access code](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing).
     2. The user enters the code. The server verifies it, and the lecturer view opens.
     3. After 5 wrong attempts at first login, the user becomes a student.
 - **Postcondition:** The user has a role. The role can be changed later from the header.
