@@ -100,7 +100,7 @@ These come from the SoW. We run all four before the live demo.
 The course lecturer shared a folder with material that we use:
  
 - A list of students (without ID numbers) for TC-1 and the CSV upload.
-- 16 roster files with fake names and emails (example.com), made for the roster upload tests TC-27 to TC-36. They are in `docs/test-data/roster-upload/`, with a table of the expected result for each file.
+- 16 roster files with fake names and emails (example.com), made for the roster upload tests TC-27 to TC-36. They are in [`docs/roster-test-files/`](roster-test-files/), and the expected result for each file is in the [README of that folder](roster-test-files/README.md).
 - Photos of the class, with a known number of people, for the headcount test (TC-12).
 - An example transcript summary made by Zoom, to compare with our summary (TC-18).
 - A list of example assignments (repos) for the homework review (TC-19).
