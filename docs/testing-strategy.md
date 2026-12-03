@@ -1,6 +1,6 @@
 # Testing Strategy: ClassPulse
  
-Version 0.1 · 22/11/2026 · Sarah Green, Nerya Azani
+Version 0.2 · 03/12/2026 · Sarah Green, Nerya Azani
  
 This document explains how we test ClassPulse. It is organized by the components and classes in [architecture.md](architecture.md), and it checks the requirements in the [SRS](SRS.md) and the acceptance criteria in the [SoW](SoW.md).
  
@@ -26,7 +26,7 @@ ClassPulse is built on Base44, which provides the database, login and hosting. W
 | Component or class | What to test | Requirements |
 |--------------------|--------------|--------------|
 | RoleService, `User` | A user can choose Student or Lecturer. A wrong lecturer code is refused. After 5 wrong attempts at first login the user becomes a student. The role can be changed from the header | FR-1.10 |
-| CourseService, `Course`, `Enrollment` | A course can be created. Students can be added by hand and from a CSV. A CSV with a missing column is refused | FR-1.1 |
+| CourseService, `Course`, `Enrollment` | A course can be created. Students can be added by hand and from a roster file (CSV or Excel), whatever the order of the columns and with or without a header row. A file without an email column is refused. Duplicates and invalid rows are skipped | FR-1.1, FR-1.14 |
 | LessonService, `Lesson` | A lesson opens with a code. The code changes every 30 seconds. Closing a lesson stops check-ins. Opening a second lesson asks to end the first | FR-1.2, FR-1.3, FR-1.11 |
 | AttendanceService, `AttendanceRecord` | A valid scan is recorded with a time. A second scan creates no duplicate. An expired code is refused. The lecturer can mark and unmark a student. A student can check in by typing the code | FR-1.4 to FR-1.6, FR-1.13 |
 | ExportService | The Excel file (.xlsx) opens in Excel. It has the right columns and rows, and a legend for V, L and X. Hebrew names appear correctly. A non-lecturer cannot export | FR-1.7, FR-1.12, NFR-6 |
@@ -73,6 +73,16 @@ Attendance is the main feature, so it has the most detailed tests.
 | TC-24 | F3 | Close a poll that not every checked-in student answered | The lecturer sees "Voted X of Y present students" and the list of present students who did not vote. Marking one absent lowers the present count |
 | TC-25 | F3 | Try to start a new poll while a poll is open | The New poll button is disabled and shows "Close the current poll first". After the poll is closed, the button works and the old poll stays as read-only results in a list of previous polls |
 | TC-26 | F1 | Start a second lesson while one is open | The system shows "You already have an open lesson" and offers "End it and start new" or "Go back to the open lesson" |
+| TC-27 | F1 | Upload a CSV with Hebrew headers, one with English headers, and one with no header row | Each file adds 5 students. The header row is skipped, and without a header the first student is not lost |
+| TC-28 | F1 | Upload a CSV with the email column first, and a CSV with a semicolon separator | The names and emails are matched correctly and 5 students are added |
+| TC-29 | F1 | Upload files with first name and last name in separate columns: an Excel file with Hebrew headers, a CSV with English headers, and a CSV with no header | First and last name are joined into one full name. The preview lets the lecturer check the result |
+| TC-30 | F1 | Upload an Excel file with extra columns (ID number, phone, notes) | 5 students are added. The extra columns are not read or stored |
+| TC-31 | F1 | Upload a CSV with spaces, an uppercase email, an empty row, a duplicate, an invalid email and a missing email | The valid students are added with trimmed, lowercase emails. The summary lists the skipped rows and the reason for each |
+| TC-32 | F1 | Upload an Excel file with two sheets | Only the first sheet is read |
+| TC-33 | F1 | Upload a CSV with no email column, and a CSV with a header row only | The system shows a clear message and adds nothing |
+| TC-34 | F1 | Upload a CSV with Hebrew names, saved as UTF-8 without BOM | The Hebrew names are shown correctly |
+| TC-35 | F1 | Upload a file that contains students who are already in the course | The students who are already in the course are skipped as duplicates. The new ones are added |
+| TC-36 | F1 | Upload a CSV with 120 students | All 120 are added and the summary shows 120 |
  
 ## 6. Acceptance tests
  
@@ -90,6 +100,7 @@ These come from the SoW. We run all four before the live demo.
 The course lecturer shared a folder with material that we use:
  
 - A list of students (without ID numbers) for TC-1 and the CSV upload.
+- 16 roster files with fake names and emails (example.com), made for the roster upload tests TC-27 to TC-36. They are in `docs/test-data/roster-upload/`, with a table of the expected result for each file.
 - Photos of the class, with a known number of people, for the headcount test (TC-12).
 - An example transcript summary made by Zoom, to compare with our summary (TC-18).
 - A list of example assignments (repos) for the homework review (TC-19).
@@ -99,7 +110,7 @@ Results from the LLM can be wrong (SoW, Assumptions). So we do not test them as 
  
 ## 9. Test log
  
-We ran the tests on 22/11/2026, 23/11/2026 and 24/11/2026 on the demo app, with the lecturer account and real student accounts on their own devices. "Not run" means we did not test it yet. Screenshots of the tests of 23/11/2026 and 24/11/2026 are in `docs/screenshots/`.
+We ran the tests on 22/11/2026, 23/11/2026, 24/11/2026 and 03/12/2026 on the demo app, with the lecturer account and real student accounts on their own devices. "Not run" means we did not test it yet. Screenshots of the tests of 23/11/2026 and 24/11/2026 are in `docs/screenshots/`.
  
 | ID | Date | Result | Notes |
 |----|------|--------|-------|
@@ -127,6 +138,16 @@ We ran the tests on 22/11/2026, 23/11/2026 and 24/11/2026 on the demo app, with 
 | TC-24 | 24/11/2026 | Pass | After the lecturer closed a poll, the page showed "Voted: 1 of 4 present students" and the list "Present students who did not vote (3)", with a "Mark absent" button for each name. After two students were marked absent, the page showed "Voted: 1 of 2 present students" and one name in the list |
 | TC-25 | 24/11/2026 | Pass | While a poll was open, the New poll button was disabled and showed "Close the current poll first". After the poll was closed, the button worked again and the closed poll appeared in the list of previous polls |
 | TC-26 | 24/11/2026 | Pass | Starting a second lesson showed "You already have an open lesson" with the options "End it and start new" and "Go back to the open lesson". The automatic close after 4 hours was not tested |
+| TC-27 | 03/12/2026 | Pass | Three files (Hebrew headers, English headers, no header): each added 5 students |
+| TC-28 | 03/12/2026 | Pass | The file with the email column first and the file with a semicolon separator were both read correctly |
+| TC-29 | 03/12/2026 | Pass | First and last name from separate columns were joined into one name, with and without a header |
+| TC-30 | 03/12/2026 | Pass | The Excel file with ID number, phone and notes added 5 students |
+| TC-31 | 03/12/2026 | Pass | The valid students were added and the skipped rows were listed with a reason |
+| TC-32 | 03/12/2026 | Pass | The preview showed 3 students, all from the first sheet, and none from the second sheet |
+| TC-33 | 03/12/2026 | Pass | The file with no email column gave "No email column was found in that file. Every student needs an email address." The header-only file gave "No student rows were found in that file." |
+| TC-34 | 03/12/2026 | Pass | 5 students were added from the UTF-8 file without BOM |
+| TC-35 | 03/12/2026 | Pass | The preview showed 3 students to add, and "Skipped 2 rows: 2 duplicate" |
+| TC-36 | 03/12/2026 | Pass | The file with 120 students was uploaded |
 | AT-1 | 24/11/2026 | Pass | A student scanned the QR code and was checked in 6 seconds after it was displayed (one measurement). The earlier measurement of 22.9 seconds on 23/11/2026 included starting the lesson and typing the code |
 | AT-2 | 23/11/2026 | Pass | See TC-8 |
 | AT-3 | 22/11/2026 | Pass | A poll was created and answered in real time on two devices |
@@ -141,4 +162,6 @@ Earlier, when we compared the tools, we ran a similar flow on a separate Base44 
 - The tests are manual, so they depend on us running them.
 - We have not tested with a full class. TC-11 is the first test with many phones, and we will run it in the real classroom if possible.
 - Security is at demo level (SRS, Constraints), so we do not test attacks such as guessing the lecturer code.
+- The roster upload was tested with made-up files, not with a real class list. Telling a first name from a last name when there is no header is a guess, so the lecturer must check the preview. Old Excel files (.xls) were not tested.
+ 
  
