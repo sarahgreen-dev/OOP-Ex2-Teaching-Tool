@@ -57,7 +57,7 @@ The demo is built with Base44, an AI app builder that comes with a database, log
 The lecturer access code is not stored in this repository. Course staff can get it from the [restricted lecturer-code document](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing), which only the people on its access list can open.
 
 1. Open the app: [space-class-pulse-live.base44.app](https://space-class-pulse-live.base44.app/) and log in.
-2. Choose "Lecturer" and enter the [lecturer access code](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing). Create a course and add the students by email (by hand or with a CSV file). A student logs in with the email that was added to the course.
+2. Choose "Lecturer" and enter the [lecturer access code](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing). Create a course and add the students by email (by hand, or by uploading a CSV or Excel file). A student logs in with the email that was added to the course.
 3. Start a lesson. The screen shows a QR code and a 6-character code that changes every 30 seconds.
 4. Students scan the QR with the phone camera, or tap "Enter lesson code" or "Check in" and type the code. The lecturer sees the live list and the counter.
 5. The lecturer clicks "New poll" and students vote. Students can also post a comment, anonymously if they want. The lecturer can click "Mark answered" on a comment.
