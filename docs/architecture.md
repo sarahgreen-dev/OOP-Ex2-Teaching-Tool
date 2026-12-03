@@ -38,7 +38,7 @@ flowchart LR
 |-----------|----------------|----------|
 | Lecturer view | Shows the QR code, the live list, the poll results and the LLM suggestions. Starts the export | F1 to F5 |
 | Student view | Check-in confirmation, polls, comments, homework | F1 to F5 |
-| Authentication and roles | Email login, role choice, the lecturer access code (checked on the server) | FR-1.10 |
+| Authentication and roles | Email login, role choice, the [lecturer access code](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing) (checked on the server) | FR-1.10 |
 | Backend functions | All the rules of the app (see 2.2) | F1 to F5 |
 | Database | Stores courses, lessons, attendance, polls, comments and reviews | All |
 | LLM integration | Counts people in a photo, summarizes a transcript, reviews homework | F1b, F4, F5 |
