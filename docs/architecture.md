@@ -1,6 +1,6 @@
 # Architecture: ClassPulse
  
-Version 0.2 · 03/12/2026 · Sarah Green, Nerya Azani
+Version 0.3 · 07/12/2026 · Sarah Green, Nerya Azani
  
 This document describes the main components of ClassPulse, the classes behind the data, and the sequence of messages in the main use cases. It follows the [SRS](SRS.md) and the [use cases](use-cases.md). The diagrams are written in Mermaid, so GitHub renders them directly.
  
@@ -69,14 +69,13 @@ classDiagram
         +String name
         +String email
         +Role role
+        +int failedCodeAttempts
     }
     class Role {
         <<enumeration>>
         student
         lecturer
     }
-    class Lecturer
-    class Student
     class Course {
         +String id
         +String name
@@ -90,6 +89,7 @@ classDiagram
         +Date date
         +Status status
         +String currentCode
+        +DateTime openedAt
         +DateTime codeExpiresAt
         +rotateCode()
         +close()
@@ -118,6 +118,7 @@ classDiagram
         +String question
         +List options
         +PollStatus status
+        +DateTime closedAt
     }
     class Vote {
         +String id
@@ -145,24 +146,22 @@ classDiagram
     }
  
     User --> Role
-    User <|-- Lecturer
-    User <|-- Student
-    Lecturer "1" --> "*" Course : teaches
+    User "1" --> "*" Course : teaches (lecturer)
     Course "1" --> "*" Lesson : has
     Course "1" --> "*" Enrollment : has
-    Student "1" --> "*" Enrollment : enrolled in
+    User "1" --> "*" Enrollment : enrolled in (student)
     Lesson "1" --> "*" AttendanceRecord : has
-    Student "1" --> "*" AttendanceRecord : checks in
+    User "1" --> "*" AttendanceRecord : checks in (student)
     Lesson "1" --> "*" HeadcountCheck : has
     Lesson "1" --> "*" Comment : has
-    Student "1" --> "*" Comment : writes
+    User "1" --> "*" Comment : writes
     Lesson "1" --> "*" Poll : has
     Poll "1" --> "*" Vote : receives
-    Student "1" --> "*" Vote : casts
+    User "1" --> "*" Vote : casts
     Lesson "1" --> "0..1" LessonSummary : has
     Course "1" --> "*" Assignment : has
     Assignment "1" --> "*" Submission : receives
-    Student "1" --> "*" Submission : submits
+    User "1" --> "*" Submission : submits
     Submission "1" --> "0..1" Review : gets
 ```
  
@@ -310,6 +309,7 @@ sequenceDiagram
 |----------|--------|
 | The check-in code is valid for 30 seconds, and only the current code is accepted | A photo of the QR sent to a friend stops working quickly (FR-1.3) |
 | One lesson record holds the current code and its expiry | Keeps the design simple and fits the platform database |
+| One `User` class with a `role` field, and no `Lecturer` or `Student` subclasses | A user can change role at any time (FR-1.10), and an object cannot change its class |
 | The lecturer role is protected by a secret code checked on the server | Students cannot export data or see the full list (NFR-6) |
 | LLM calls go through backend functions, not from the browser | The lecturer sees the result first and can correct it (NFR-7) |
 | No server of our own | The platform gives us login, database and LLM calls, so we design only what we can build in a week |
