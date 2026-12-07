@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS): ClassPulse
  
-Version 0.3 · 03/12/2026 · Sarah Green, Nerya Azani
+Version 0.4 · 07/12/2026 · Sarah Green, Nerya Azani
  
 ## 1. Introduction
  
@@ -35,7 +35,7 @@ Data is stored in the platform's database. Login is by email (provided by the pl
 | FR-1.2 | The lecturer can open a lesson in a course; the system displays a QR code on the screen. | Must |
 | FR-1.3 | The QR contains a link with a check-in code that changes every 30 seconds, so a photo of the QR sent to a friend stops working quickly. | Should |
 | FR-1.4 | A student who scans the QR is checked in to the lesson with a timestamp. Scanning again does not create a duplicate. | Must |
-| FR-1.5 | The lecturer sees a live list: present / absent / late (after N minutes). | Must |
+| FR-1.5 | The lecturer sees a live list: present / absent / late (a student is late when checking in more than 15 minutes after the lesson was opened). | Must |
 | FR-1.6 | The lecturer can manually mark or unmark a student's attendance. | Must |
 | FR-1.7 | The lecturer can export the attendance of the whole course (students × lessons) as an Excel file, with a legend explaining the symbols V (present), L (late) and X (absent). The export contains attendance only. | Must |
 | FR-1.8 | The lecturer can take or upload a photo of the classroom; the system asks the LLM to count and shows the number in the photo versus the number checked in. Design only in this version, not built in the demo. | Should |
@@ -101,3 +101,4 @@ Data is stored in the platform's database. Login is by email (provided by the pl
 - No external Zoom / Moodle API.
 - Security is at demo level. The lecturer access code is a shared secret, kept in a [restricted document](https://docs.google.com/document/d/1agnqqJ95eZpZB1UG4gcHp0zZ8SrM7fWMY4Fgs19HKw0/edit?usp=sharing), and after the first login there is no limit on wrong attempts, so a determined user could guess it. This is an accepted limitation for a classroom demo; production hardening is out of scope (see the SoW).
 - Anonymous comments are anonymous in the display only: the author's name and email are still stored in the database and are not shown to the lecturer or other students. Full anonymity is out of scope for the demo.
+ 
